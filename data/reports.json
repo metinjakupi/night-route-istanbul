@@ -1,0 +1,6 @@
+[
+  { "area_id": "taksim", "type": "Taxi overcharge", "text": "Unofficial taxi approaches and refusal to use meter around late evening.", "severity": "orange" },
+  { "area_id": "istiklal", "type": "Pickpocket signal", "text": "Secure phone and wallet, especially near performers and dense groups.", "severity": "orange" },
+  { "area_id": "sultanahmet", "type": "Fake guide / ticket seller", "text": "Buy tickets through official channels only.", "severity": "yellow" },
+  { "area_id": "aksaray", "type": "Late-night walking comfort", "text": "Mixed reports late at night. Route advice prefers transit and main roads.", "severity": "red" }
+]

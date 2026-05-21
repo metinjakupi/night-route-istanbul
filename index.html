@@ -51,44 +51,48 @@
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const zones=[
-{id:'taksim',name:'Taksim Square',center:[41.0370,28.9850],score:3,confidence:'Medium',color:'#ff9f1c',radius:430,title:'Medium tourist risk',text:'Crowded meeting point with repeated tourist scam and pickpocket signals. Use official taxis/apps and keep phone/wallet secure.',tags:['crowds','taxi scams','pickpocket risk','good transit nearby'],source:'Sample: travel-forum pattern + map signals. Needs verified local review.'},
-{id:'istiklal',name:'Istiklal Street',center:[41.0336,28.9778],score:3,confidence:'Medium',color:'#ff9f1c',radius:620,title:'Medium tourist risk',text:'Busy pedestrian street. Safer on the main street than side streets late at night. Watch for phone snatching and aggressive sellers.',tags:['main street safer','crowds','night caution','shops open late'],source:'Sample: repeated tourist caution theme. Needs source URLs and last checked date.'},
-{id:'sultanahmet',name:'Sultanahmet',center:[41.0054,28.9768],score:2,confidence:'Medium',color:'#ffd166',radius:620,title:'Be aware',text:'Major tourist area. Daytime is generally comfortable, but fake guide, overpriced shop, and pickpocket reports can happen around attractions.',tags:['tourist scams','daytime better','police presence','family friendly'],source:'Sample: common tourist-area risk model. Verify with guides/hotels.'},
-{id:'galata',name:'Galata Tower / Karakoy',center:[41.0256,28.9741],score:2,confidence:'Medium',color:'#ffd166',radius:520,title:'Be aware',text:'Popular tourist zone with restaurants and transit. Late-night side streets can feel isolated; stay on lit streets toward Karakoy or main roads.',tags:['cafes','hills/side streets','late night caution','transit nearby'],source:'Sample: route-quality and tourist density signal.'},
-{id:'aksaray',name:'Aksaray / Laleli',center:[41.0109,28.9497],score:4,confidence:'Low-Medium',color:'#ef476f',radius:620,title:'Higher caution at night',text:'Commercial/transit zone. Some tourists report feeling uncomfortable late at night. Prefer tram/metro or known taxi route after dark.',tags:['transit hub','late night caution','mixed reports','use main roads'],source:'Sample: low-confidence caution zone. Needs careful moderation before public claim.'},
-{id:'kadikoy',name:'Kadikoy Center',center:[40.9905,29.0270],score:2,confidence:'Medium',color:'#ffd166',radius:620,title:'Be aware',text:'Lively district with many locals, cafes and ferry access. Main streets are preferred at night; nightlife areas require normal caution.',tags:['lively','ferry nearby','nightlife','main streets'],source:'Sample: nightlife + transit model.'},
-{id:'besiktas',name:'Besiktas Center',center:[41.0422,29.0073],score:2,confidence:'Medium',color:'#ffd166',radius:520,title:'Be aware',text:'Busy local/tourist zone with food and ferry links. Normal crowd and nightlife caution.',tags:['food streets','ferry nearby','crowds','nightlife'],source:'Sample: local/tourist mixed-zone model.'},
-{id:'ortakoy',name:'Ortakoy waterfront',center:[41.0472,29.0268],score:2,confidence:'Low',color:'#ffd166',radius:420,title:'Be aware',text:'Tourist waterfront area. Stick to busy lit areas after dark and avoid isolated waterfront corners.',tags:['waterfront','tourist sellers','low confidence','lit areas'],source:'Sample: low confidence; requires local source confirmation.'}
-];
-const pois=[
-{name:'Hagia Sophia',type:'Tourist spot',coords:[41.0086,28.9802],color:'#fff'},{name:'Blue Mosque',type:'Tourist spot',coords:[41.0054,28.9768],color:'#fff'},{name:'Galata Tower',type:'Tourist spot',coords:[41.0256,28.9741],color:'#fff'},
-{name:'Taksim Metro',type:'Transit',coords:[41.0369,28.9851],color:'#35d990'},{name:'Sultanahmet Tram',type:'Transit',coords:[41.0085,28.9778],color:'#35d990'},{name:'Karakoy Tram/Ferry',type:'Transit',coords:[41.0228,28.9742],color:'#35d990'},
-{name:'Tourism Police Sultanahmet area',type:'Help point',coords:[41.0067,28.9748],color:'#5aa9ff'},{name:'Taksim Police area',type:'Help point',coords:[41.0379,28.9862],color:'#5aa9ff'},{name:'Hospital - Taksim area',type:'Help point',coords:[41.0404,28.9826],color:'#5aa9ff'},{name:'Kadikoy Ferry',type:'Transit',coords:[40.9929,29.0227],color:'#35d990'}
-];
-const reports=[{area:'Taksim Square',type:'Taxi overcharge',text:'Unofficial taxi approaches and refusal to use meter around late evening.',sev:'orange'},{area:'Istiklal Street',type:'Pickpocket signal',text:'Secure phone and wallet, especially near performers and dense groups.',sev:'orange'},{area:'Sultanahmet',type:'Fake guide / ticket seller',text:'Buy tickets through official channels only.',sev:'yellow'},{area:'Aksaray / Laleli',type:'Felt unsafe walking',text:'Mixed reports late at night. Route advice prefers transit/main roads.',sev:'red'}];
 const routeSamples={
-'taksim-galata-late':{coords:[[41.0370,28.9850],[41.0345,28.9818],[41.0328,28.9782],[41.0300,28.9759],[41.0256,28.9741]],text:'Recommended: stay on Istiklal main street toward Tunel, then use the main Galata approach. Avoid quiet side streets after midnight. Risk: medium, confidence: medium.'},
-'sultanahmet-galata-late':{coords:[[41.0054,28.9768],[41.0115,28.9769],[41.0170,28.9745],[41.0228,28.9742],[41.0256,28.9741]],text:'Recommended: use tram/main bridge corridor through Eminonu/Karakoy instead of isolated back streets. Risk: low-medium until late night, confidence: medium.'},
-'aksaray-taksim-late':{coords:[[41.0109,28.9497],[41.0159,28.9560],[41.0228,28.9742],[41.0300,28.9759],[41.0370,28.9850]],text:'Recommended: do not walk the full route late at night. Use metro/tram/ferry corridor or official taxi/app. Risk: higher, confidence: low-medium.'}
+  'taksim-galata-late':{coords:[[41.0370,28.9850],[41.0345,28.9818],[41.0328,28.9782],[41.0300,28.9759],[41.0256,28.9741]],text:'Recommended: stay on Istiklal main street toward Tunel, then use the main Galata approach. Avoid quiet side streets after midnight. Risk: medium, confidence: medium.'},
+  'sultanahmet-galata-late':{coords:[[41.0054,28.9768],[41.0115,28.9769],[41.0170,28.9745],[41.0228,28.9742],[41.0256,28.9741]],text:'Recommended: use tram/main bridge corridor through Eminonu/Karakoy instead of isolated back streets. Risk: low-medium until late night, confidence: medium.'},
+  'aksaray-taksim-late':{coords:[[41.0109,28.9497],[41.0159,28.9560],[41.0228,28.9742],[41.0300,28.9759],[41.0370,28.9850]],text:'Recommended: do not walk the full route late at night. Use metro/tram/ferry corridor or official taxi/app. Risk: higher, confidence: low-medium.'}
 };
+const state={zones:[],pois:[],reports:[]};
 const map=L.map('map',{zoomControl:false,preferCanvas:false}).setView([41.018,28.985],13);L.control.zoom({position:'bottomright'}).addTo(map);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
 const zoneLayer=L.layerGroup().addTo(map),poiLayer=L.layerGroup().addTo(map);let routeLine=null,routePins=[];
+const areaSelect=document.getElementById('areaSelect'),fromSelect=document.getElementById('fromSelect'),toSelect=document.getElementById('toSelect');
 function riskColor(s){return s<=1?'#35d990':s===2?'#ffd166':s===3?'#ff9f1c':'#ef476f'}
-function popup(z){return `<b>${z.name}</b><br>${z.title}<br><small>${z.text}<br><br>Confidence: ${z.confidence}<br>${z.source}</small>`}
-zones.forEach(z=>{L.circle(z.center,{radius:z.radius,color:z.color,weight:2,fillColor:z.color,fillOpacity:.22}).bindPopup(popup(z)).on('click',()=>selectArea(z.id,true)).addTo(zoneLayer);L.circleMarker(z.center,{radius:7,color:'#061014',weight:3,fillColor:z.color,fillOpacity:1}).bindTooltip(z.name,{permanent:true,direction:'right',offset:[8,0]}).bindPopup(popup(z)).on('click',()=>selectArea(z.id,true)).addTo(zoneLayer)});
-pois.forEach(p=>L.circleMarker(p.coords,{radius:7,color:'#061014',weight:2,fillColor:p.color,fillOpacity:1}).bindPopup(`<b>${p.name}</b><br>${p.type}`).addTo(poiLayer));
-const areaSelect=document.getElementById('areaSelect'),fromSelect=document.getElementById('fromSelect'),toSelect=document.getElementById('toSelect');zones.forEach(z=>{areaSelect.add(new Option(z.name,z.id));fromSelect.add(new Option(z.name,z.id));toSelect.add(new Option(z.name,z.id))});fromSelect.value='taksim';toSelect.value='galata';
-function selectArea(id,fly=false){const z=zones.find(x=>x.id===id)||zones[0];areaSelect.value=z.id;document.getElementById('scoreBox').textContent=z.score;document.getElementById('scoreBox').style.background=riskColor(z.score);document.getElementById('riskTitle').textContent=z.title;document.getElementById('riskText').textContent=`${z.text} Confidence: ${z.confidence}.`;document.getElementById('chips').innerHTML=z.tags.map(t=>`<span class="chip">${t}</span>`).join('');document.getElementById('sourceText').textContent=z.source;if(fly)map.flyTo(z.center,15,{duration:.45});}
-areaSelect.addEventListener('change',e=>selectArea(e.target.value,true));selectArea('taksim');
-document.getElementById('reports').innerHTML=reports.map(r=>`<div class="report"><div class="pulse" style="background:var(--${r.sev})"></div><div><b>${r.area}: ${r.type}</b><p>${r.text}</p></div></div>`).join('');
-function showRoute(){clearRoute(false);const time=document.getElementById('timeSelect').value;const key=`${fromSelect.value}-${toSelect.value}-${time}`,rev=`${toSelect.value}-${fromSelect.value}-${time}`;let sample=routeSamples[key]||routeSamples[rev];if(!sample){const a=zones.find(z=>z.id===fromSelect.value),b=zones.find(z=>z.id===toSelect.value);sample={coords:[a.center,b.center],text:'Unreviewed demo route. Production should compare main-road route, transit route, fastest route, lighting, and recent reports before recommending.'}}
+function sourceSummary(z){return z.source && z.source.summary ? z.source.summary : 'Source status pending.'}
+function popup(z){return `<b>${z.name}</b><br>${z.title}<br><small>${z.text}<br><br>Confidence: ${z.confidence}<br>Last checked: ${z.last_checked}<br>${sourceSummary(z)}</small>`}
+async function loadJson(path){const res=await fetch(path,{cache:'no-store'});if(!res.ok)throw new Error(`${path} returned ${res.status}`);return res.json()}
+async function init(){
+  try{
+    const [zones,pois,reports]=await Promise.all([loadJson('data/areas.json'),loadJson('data/pois.json'),loadJson('data/reports.json')]);
+    state.zones=zones;state.pois=pois;state.reports=reports;renderData();showToast('Loaded verified data structure. Records still need source review before public trust claims.');
+  }catch(err){
+    console.error(err);showToast('Could not load NightRoute data. Run through a local server or check data JSON files.');
+    document.getElementById('sourceText').textContent='Data loading failed. Open via http://localhost:3000 or deployed GitHub Pages, not directly from file://.';
+  }
+}
+function renderData(){
+  zoneLayer.clearLayers();poiLayer.clearLayers();areaSelect.innerHTML='';fromSelect.innerHTML='';toSelect.innerHTML='';
+  state.zones.forEach(z=>{
+    areaSelect.add(new Option(z.name,z.id));fromSelect.add(new Option(z.name,z.id));toSelect.add(new Option(z.name,z.id));
+    L.circle(z.center,{radius:z.radius,color:z.color,weight:2,fillColor:z.color,fillOpacity:.22}).bindPopup(popup(z)).on('click',()=>selectArea(z.id,true)).addTo(zoneLayer);
+    L.circleMarker(z.center,{radius:7,color:'#061014',weight:3,fillColor:z.color,fillOpacity:1}).bindTooltip(z.name,{permanent:true,direction:'right',offset:[8,0]}).bindPopup(popup(z)).on('click',()=>selectArea(z.id,true)).addTo(zoneLayer);
+  });
+  state.pois.forEach(p=>L.circleMarker(p.coords,{radius:7,color:'#061014',weight:2,fillColor:p.color,fillOpacity:1}).bindPopup(`<b>${p.name}</b><br>${p.type}`).addTo(poiLayer));
+  fromSelect.value='taksim';toSelect.value='galata';selectArea('taksim');renderReports();
+}
+function selectArea(id,fly=false){const z=state.zones.find(x=>x.id===id)||state.zones[0];if(!z)return;areaSelect.value=z.id;document.getElementById('scoreBox').textContent=z.score;document.getElementById('scoreBox').style.background=riskColor(z.score);document.getElementById('riskTitle').textContent=z.title;document.getElementById('riskText').textContent=`${z.text} Confidence: ${z.confidence}.`;document.getElementById('chips').innerHTML=z.tags.map(t=>`<span class="chip">${t}</span>`).join('');document.getElementById('sourceText').textContent=`${sourceSummary(z)} Last checked: ${z.last_checked}.`;if(fly)map.flyTo(z.center,15,{duration:.45});}
+function renderReports(){const areaById=new Map(state.zones.map(z=>[z.id,z.name]));document.getElementById('reports').innerHTML=state.reports.map(r=>`<div class="report"><div class="pulse" style="background:var(--${r.severity})"></div><div><b>${areaById.get(r.area_id)||r.area_id}: ${r.type}</b><p>${r.text}</p></div></div>`).join('')}
+areaSelect.addEventListener('change',e=>selectArea(e.target.value,true));
+function showRoute(){clearRoute(false);const time=document.getElementById('timeSelect').value;const key=`${fromSelect.value}-${toSelect.value}-${time}`,rev=`${toSelect.value}-${fromSelect.value}-${time}`;let sample=routeSamples[key]||routeSamples[rev];if(!sample){const a=state.zones.find(z=>z.id===fromSelect.value),b=state.zones.find(z=>z.id===toSelect.value);if(!a||!b)return;sample={coords:[a.center,b.center],text:'Unreviewed demo route. Production should compare main-road route, transit route, fastest route, lighting, and recent reports before recommending.'}}
 routeLine=L.polyline(sample.coords,{color:'#35d990',weight:8,opacity:.98,dashArray:'12 10',lineCap:'round',lineJoin:'round'}).addTo(map).bringToFront();routePins=sample.coords.map((c,i)=>L.circleMarker(c,{radius:i===0||i===sample.coords.length-1?8:5,color:'#061014',weight:3,fillColor:'#35d990',fillOpacity:1}).addTo(map).bringToFront());map.fitBounds(routeLine.getBounds(),{padding:[90,90]});document.getElementById('routeText').textContent=sample.text;showToast('Safer route shown. Green dashed line favors main streets / transit corridors over shortest path.');}
 function clearRoute(updateText=true){if(routeLine){map.removeLayer(routeLine);routeLine=null}routePins.forEach(p=>map.removeLayer(p));routePins=[];if(updateText)document.getElementById('routeText').textContent='Try: Taksim Square → Galata Tower at late night.'}
 document.getElementById('routeBtn').addEventListener('click',showRoute);document.getElementById('clearBtn').addEventListener('click',()=>clearRoute(true));
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>t.classList.remove('show'),3600)}
-setTimeout(()=>map.invalidateSize(),250);window.showRoute=showRoute;
+setTimeout(()=>map.invalidateSize(),250);window.showRoute=showRoute;init();
 </script>
 </body>
 </html>

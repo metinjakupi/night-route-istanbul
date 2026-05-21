@@ -1,0 +1,42 @@
+name: New risk signal
+
+description: Suggest a new tourist risk signal or route note for review.
+title: "Risk signal: "
+labels: ["data", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not accuse a person or business. Describe general tourist risk signals with sources where possible.
+  - type: input
+    id: area
+    attributes:
+      label: Area or route
+      placeholder: Sultanahmet tram area
+    validations:
+      required: true
+  - type: dropdown
+    id: signal_type
+    attributes:
+      label: Signal type
+      options:
+        - Pickpocket / phone snatch
+        - Taxi / transport issue
+        - Fake guide / ticket seller
+        - Night walking comfort
+        - Aggressive selling
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What should tourists know?
+      description: Keep it factual, general, and non-defamatory.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source URL or evidence
+      description: Optional but strongly preferred.

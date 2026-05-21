@@ -1,0 +1,12 @@
+[
+  { "name": "Hagia Sophia", "type": "Tourist spot", "coords": [41.0086, 28.9802], "color": "#ffffff" },
+  { "name": "Blue Mosque", "type": "Tourist spot", "coords": [41.0054, 28.9768], "color": "#ffffff" },
+  { "name": "Galata Tower", "type": "Tourist spot", "coords": [41.0256, 28.9741], "color": "#ffffff" },
+  { "name": "Taksim Metro", "type": "Transit", "coords": [41.0369, 28.9851], "color": "#35d990" },
+  { "name": "Sultanahmet Tram", "type": "Transit", "coords": [41.0085, 28.9778], "color": "#35d990" },
+  { "name": "Karakoy Tram/Ferry", "type": "Transit", "coords": [41.0228, 28.9742], "color": "#35d990" },
+  { "name": "Tourism Police Sultanahmet area", "type": "Help point", "coords": [41.0067, 28.9748], "color": "#5aa9ff" },
+  { "name": "Taksim Police area", "type": "Help point", "coords": [41.0379, 28.9862], "color": "#5aa9ff" },
+  { "name": "Hospital - Taksim area", "type": "Help point", "coords": [41.0404, 28.9826], "color": "#5aa9ff" },
+  { "name": "Kadikoy Ferry", "type": "Transit", "coords": [40.9929, 29.0227], "color": "#35d990" }
+]
